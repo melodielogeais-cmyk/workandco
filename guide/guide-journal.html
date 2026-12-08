@@ -80,14 +80,14 @@
 
   /* ===== Page 1 : couverture ===== */
   .cover { padding: 0; background: #1B2440; color: #FFFDF8; }
-  .cover .sky { position: absolute; inset: 0; background: url("../images/ciel.png") center 30% / cover no-repeat; }
+  .cover .sky { position: absolute; inset: 0; background: url("img/ciel.jpg") center 30% / cover no-repeat; }
   .cover .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,14,30,0.55) 0%, rgba(10,14,30,0.08) 38%, rgba(10,14,30,0) 55%, rgba(10,14,30,0.35) 100%); }
-  .cover .quartier { position: absolute; left: -4mm; width: 218mm; bottom: 40mm; }
+  .cover .quartier { position: absolute; left: -4mm; width: 218mm; bottom: 22mm; }
   .cover .pont { position: absolute; left: -4mm; width: 218mm; bottom: -2mm; }
-  .cover .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: linear-gradient(180deg, rgba(8,10,20,0) 0%, rgba(8,10,20,0.6) 100%); }
+  .cover .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 22mm; background: linear-gradient(180deg, rgba(8,10,20,0) 0%, rgba(8,10,20,0.6) 100%); }
   .cover .top { position: absolute; top: 11mm; left: 14mm; right: 14mm; }
   .cover .meta { display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: 0.22em; text-transform: uppercase; border-bottom: 0.5pt solid rgba(255,253,248,0.7); padding-bottom: 2mm; }
-  .cover .mast { font-family: var(--serif); font-size: 112pt; line-height: 0.86; letter-spacing: -0.02em; margin: 4mm 0 0 -1.5mm; }
+  .cover .mast { font-family: var(--serif); font-size: 128pt; line-height: 0.86; letter-spacing: -0.02em; margin: 4mm 0 0 -1.5mm; }
   .cover .mast .amp { color: var(--accent); }
   .cover .tag { display: flex; justify-content: space-between; align-items: baseline; border-top: 0.5pt solid rgba(255,253,248,0.7); margin-top: 3mm; padding-top: 2mm; font-size: 8pt; letter-spacing: 0.06em; }
   .cover .tag .serif { font-family: var(--serif); font-style: italic; font-size: 13pt; letter-spacing: 0; }
@@ -96,7 +96,7 @@
   .cover .headline h1 { font-family: var(--serif); font-weight: 400; font-size: 44pt; line-height: 0.95; margin: 0 0 4mm; text-shadow: 0 1px 14px rgba(10,14,30,0.35); }
   .cover .headline p { font-size: 10pt; line-height: 1.45; max-width: 98mm; font-weight: 500; text-shadow: 0 1px 8px rgba(10,14,30,0.4); }
   .cover .lines { position: absolute; right: 14mm; top: 92mm; width: 50mm; }
-  .cover .lines div { border-top: 0.5pt solid rgba(255,253,248,0.75); padding: 2.4mm 0 3.6mm; }
+  .cover .lines > div { border-top: 0.5pt solid rgba(255,253,248,0.75); padding: 2.4mm 0 3.6mm; }
   .cover .lines .num { font-family: var(--serif); font-size: 22pt; line-height: 1; color: var(--accent); }
   .cover .lines .txt { font-size: 8pt; line-height: 1.35; font-weight: 600; text-shadow: 0 1px 6px rgba(10,14,30,0.4); }
   .cover .bottom { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,253,248,0.9); }
@@ -109,13 +109,14 @@
   .signature small { display: block; font-family: var(--sans); font-style: normal; font-size: 7.5pt; color: var(--ink-3); letter-spacing: 0.04em; }
   .sommaire { border-left: 0.4pt solid var(--ink); padding-left: 8mm; }
   .sommaire .head { font-family: var(--serif); font-size: 30pt; line-height: 1; margin: 0 0 4mm; }
-  .toc-item { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; border-top: 0.4pt solid var(--rule); padding: 3mm 0 3.2mm; }
+  .toc-item { display: grid; grid-template-columns: 13mm 1fr; gap: 3mm; border-top: 0.4pt solid var(--rule); padding: 4.6mm 0 5mm; }
   .toc-item .p { font-family: var(--serif); font-size: 24pt; line-height: 0.9; color: var(--accent); }
   .toc-item .r { font-size: 6.8pt; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; }
-  .toc-item .t { font-family: var(--serif); font-size: 14.5pt; line-height: 1.05; margin: 0.6mm 0 0.8mm; }
-  .toc-item .d { font-size: 7.8pt; line-height: 1.4; color: var(--ink-2); }
+  .toc-item .t { font-family: var(--serif); font-size: 16pt; line-height: 1.05; margin: 0.6mm 0 0.8mm; }
+  .toc-item .d { font-size: 8.4pt; line-height: 1.4; color: var(--ink-2); }
   .porte-vignette { margin-top: 3mm; text-align: center; }
-  .porte-vignette img { width: 52mm; }
+  .porte-vignette img { width: 66mm; }
+  .edito p { font-size: 10pt; line-height: 1.6; }
 
   /* ===== Page 3 : budget ===== */
   table.cost { width: 100%; border-collapse: collapse; margin: 1mm 0 0; font-size: 8.3pt; line-height: 1.4; }
@@ -130,8 +131,9 @@
   table.cost tr.us td.num { color: var(--accent-ink); }
   .note { font-size: 7pt; color: var(--ink-3); margin-top: 2mm; font-style: italic; }
   .budget-bottom { display: grid; grid-template-columns: 1fr 64mm; gap: 8mm; margin-top: 6mm; }
-  .q { margin-bottom: 3mm; }
-  .q .qn { font-family: var(--serif); font-size: 13pt; line-height: 1.1; margin-bottom: 1mm; }
+  .q { margin-bottom: 3.4mm; border-top: 0.4pt solid var(--rule); padding-top: 2.6mm; }
+  .q p { margin: 0; color: var(--ink-2); }
+  .q .qn { font-family: var(--serif); font-size: 15pt; line-height: 1.1; margin-bottom: 1mm; }
   .q .qn span { color: var(--accent-ink); font-style: italic; }
   .keyfig { border-top: 0.4pt solid var(--ink); padding-top: 3mm; margin-top: 5mm; display: grid; grid-template-columns: auto 1fr; gap: 3mm; align-items: baseline; }
   .keyfig .big { font-family: var(--serif); font-size: 40pt; line-height: 0.85; color: var(--accent); }
@@ -151,7 +153,8 @@
   .portrait .who { font-family: var(--serif); font-size: 19pt; line-height: 1; margin-bottom: 1mm; }
   .portrait .who i { color: var(--ink-3); font-size: 13pt; }
   .portrait .role { font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); font-weight: 700; margin-bottom: 2.5mm; }
-  .portrait p { font-size: 8.6pt; line-height: 1.5; text-align: justify; }
+  .portrait p { font-size: 9pt; line-height: 1.55; text-align: left; }
+  .portrait .cols, .portrait .cols p { text-align: left; }
   .sarah .pull { font-size: 25pt; }
 
   /* ===== Page 5 : checklist ===== */
@@ -159,32 +162,36 @@
   .tear { font-size: 7.4pt; color: var(--ink-3); border: 0.6pt dashed var(--ink-3); padding: 3mm; line-height: 1.4; }
   .tear b { color: var(--ink); }
   .checklist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; border-top: 1pt solid var(--ink); }
-  .ck { display: grid; grid-template-columns: 15mm 1fr 5mm; gap: 2.5mm; padding: 3.4mm 0 3.2mm; border-bottom: 0.4pt solid var(--rule); align-items: start; }
+  .ck { display: grid; grid-template-columns: 16mm 1fr 5mm; gap: 2.5mm; padding: 4.6mm 0 4.4mm; border-bottom: 0.4pt solid var(--rule); align-items: start; }
   .ck .n { font-family: var(--serif); font-size: 34pt; line-height: 0.8; color: var(--accent); }
-  .ck .h { font-family: var(--serif); font-size: 14pt; line-height: 1.05; margin-bottom: 1mm; }
-  .ck .d { font-size: 8.2pt; line-height: 1.42; color: var(--ink-2); }
+  .ck .h { font-family: var(--serif); font-size: 16pt; line-height: 1.05; margin-bottom: 1mm; }
+  .ck .d { font-size: 8.8pt; line-height: 1.42; color: var(--ink-2); }
   .ck .box { width: 4mm; height: 4mm; border: 0.7pt solid var(--ink); margin-top: 1mm; }
   .verdict { display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: center; margin-top: 5mm; }
   .verdict .big { font-family: var(--serif); font-size: 46pt; line-height: 0.85; }
   .verdict .big i { color: var(--accent-ink); }
-  .verdict p { margin: 0; font-size: 8.8pt; }
+  .verdict p { margin: 0; font-size: 9pt; }
+  .notes { margin-top: 6mm; }
+  .notes .lbl { font-size: 7pt; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 800; margin-bottom: 1mm; }
+  .notes .ln { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; }
+  .notes .ln div { height: 8mm; border-bottom: 0.4pt solid var(--rule); font-size: 7pt; color: var(--ink-3); padding-top: 3.6mm; }
 
   /* ===== Page 6 : reportage ===== */
   .reportage { padding-top: 0; }
-  .reportage .photo { position: absolute; left: 0; right: 0; top: 0; height: 142mm; background: url("../images/interieur.png") center 55% / cover no-repeat; }
+  .reportage .photo { position: absolute; left: 0; right: 0; top: 0; height: 168mm; background: url("img/interieur.jpg") center 62% / cover no-repeat; }
   .reportage .photo-veil { position: absolute; left: 0; right: 0; top: 0; height: 40mm; background: linear-gradient(180deg, rgba(10,12,20,0.5), rgba(10,12,20,0)); }
   .reportage .running { color: rgba(255,253,248,0.85); border-bottom-color: rgba(255,253,248,0.8); }
   .reportage .running .brand { color: #FFFDF8; }
   .reportage .running .rub { color: var(--accent); }
-  .reportage .body { position: absolute; top: 146mm; left: 17mm; right: 17mm; }
+  .reportage .body { position: absolute; top: 172mm; left: 17mm; right: 17mm; }
   .reportage h1.title { font-size: 42pt; margin-bottom: 3mm; }
   .reportage .lede { font-size: 11pt; margin-bottom: 4mm; }
   .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1pt solid var(--ink); }
   .tl { padding: 2.6mm 3mm 0 0; }
   .tl + .tl { border-left: 0.4pt solid var(--rule); padding-left: 3mm; }
-  .tl .h { font-family: var(--serif); font-size: 25pt; line-height: 0.9; color: var(--accent); }
+  .tl .h { font-family: var(--serif); font-size: 28pt; line-height: 0.9; color: var(--accent); }
   .tl .t { font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; margin: 1.6mm 0 1.2mm; }
-  .tl p { font-size: 7.9pt; line-height: 1.42; color: var(--ink-2); margin: 0; }
+  .tl p { hyphens: manual; -webkit-hyphens: manual; font-size: 8.6pt; line-height: 1.42; color: var(--ink-2); margin: 0; }
 
   /* ===== Page 7 : espaces ===== */
   .spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1pt solid var(--ink); }
@@ -199,19 +206,24 @@
   .space ul { list-style: none; padding: 0; margin: 0; font-size: 8.4pt; }
   .space li { padding: 1.2mm 0; border-top: 0.4pt solid var(--rule); color: var(--ink-2); }
   .space li::before { content: ""; display: inline-block; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--accent); margin: 0 2.4mm 0.4mm 0; vertical-align: middle; }
-  .band { margin: 4mm -17mm 2mm; height: 30mm; background: url("../images/pont.png") center 72% / 105% auto no-repeat, linear-gradient(180deg, var(--paper) 0%, #F7EEDC 100%); }
+  .band { margin: 5mm -17mm 3mm; height: 38mm; background: url("img/pont.png") center 72% / 105% auto no-repeat, linear-gradient(180deg, var(--paper) 0%, #F7EEDC 100%); }
   .tarifs-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1pt solid var(--ink); padding-bottom: 1.6mm; margin-bottom: 0; }
   .tarifs-head h2 { font-size: 24pt; margin: 0; }
   .tarifs-head span { font-size: 7pt; color: var(--ink-3); }
   .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-  .offer { padding: 3mm 4mm 3mm 0; display: grid; grid-template-columns: 17mm 1fr; gap: 2.5mm; align-items: center; border-bottom: 0.4pt solid var(--rule); }
-  .offer + .offer { border-left: 0.4pt solid var(--rule); padding-left: 4mm; }
-  .offer img { width: 17mm; height: 17mm; object-fit: contain; }
-  .offer .name { font-family: var(--serif); font-size: 14pt; line-height: 1.05; }
-  .offer .price { font-size: 8pt; color: var(--ink-2); margin-top: 0.8mm; }
+  .offer { padding: 4mm 3mm 4mm 0; display: grid; grid-template-columns: 19mm 1fr; gap: 2.5mm; align-items: center; border-bottom: 0.4pt solid var(--rule); }
+  .offer + .offer { border-left: 0.4pt solid var(--rule); padding-left: 3mm; }
+  .offer img { width: 19mm; height: 19mm; object-fit: contain; }
+  .offer .name { font-family: var(--serif); font-size: 14pt; white-space: nowrap; line-height: 1.05; }
+  .offer .price { white-space: nowrap; font-size: 8pt; color: var(--ink-2); margin-top: 0.8mm; }
   .offer .price b { font-family: var(--serif); font-weight: 400; font-size: 17pt; color: var(--ink); }
   .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-  .extra { display: flex; justify-content: space-between; align-items: baseline; padding: 2.6mm 4mm 2.6mm 0; border-bottom: 0.4pt solid var(--rule); font-size: 8.4pt; }
+  .included { margin-top: 6mm; display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; border-top: 0.4pt solid var(--ink); padding-top: 3mm; }
+  .included .lbl { font-family: var(--serif); font-size: 15pt; line-height: 1.1; }
+  .included ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4mm; font-size: 8.6pt; color: var(--ink-2); }
+  .included li { padding: 0.8mm 0; break-inside: avoid; }
+  .included li::before { content: ""; display: inline-block; width: 1.4mm; height: 1.4mm; border-radius: 50%; background: var(--accent); margin: 0 2.2mm 0.4mm 0; vertical-align: middle; }
+  .extra { display: flex; justify-content: space-between; align-items: baseline; padding: 3.2mm 4mm 3.2mm 0; border-bottom: 0.4pt solid var(--rule); font-size: 8.4pt; }
   .extra + .extra { border-left: 0.4pt solid var(--rule); padding-left: 4mm; padding-right: 0; }
   .extra .name { font-family: var(--serif); font-size: 14pt; }
   .extra .p { font-family: var(--serif); font-size: 15pt; }
@@ -219,8 +231,9 @@
 
   /* ===== Page 8 : dos ===== */
   .back { padding: 0; background: #F6EEDF; }
-  .back .door { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; width: 196mm; }
-  .back .glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 85%, rgba(253,175,4,0.20) 0%, rgba(253,175,4,0) 55%); }
+  .back .door { position: absolute; left: 50%; transform: translateX(-50%); bottom: 34mm; width: 158mm; }
+  .back .ground { position: absolute; left: 17mm; right: 17mm; bottom: 34mm; border-top: 0.6pt solid var(--ink); }
+  .back .glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 70%, rgba(253,175,4,0.20) 0%, rgba(253,175,4,0) 55%); }
   .back .txt { position: absolute; top: 18mm; left: 17mm; right: 17mm; text-align: center; }
   .back .kicker { margin-bottom: 4mm; }
   .back h1 { font-family: var(--serif); font-weight: 400; font-size: 52pt; line-height: 0.93; margin: 0 0 5mm; letter-spacing: -0.01em; }
@@ -233,11 +246,11 @@
   .back .cta { display: inline-block; font-weight: 800; font-size: 9pt; letter-spacing: 0.06em; background: var(--ink); color: #FFFDF8; padding: 3mm 7mm; border-radius: 10mm; }
   .back .cta span { color: var(--accent); }
   .back .free { font-size: 7.5pt; color: var(--ink-3); margin-top: 2.5mm; letter-spacing: 0.04em; }
-  .back .logo { position: absolute; left: 17mm; bottom: 14mm; display: flex; align-items: center; gap: 3mm; z-index: 2; }
+  .back .logo { position: absolute; left: 17mm; bottom: 11mm; display: flex; align-items: center; gap: 3mm; z-index: 2; }
   .back .logo img { width: 15mm; height: 15mm; border-radius: 3.4mm; box-shadow: 0 0.6mm 2mm rgba(20,22,26,0.18); }
   .back .logo .w { font-family: var(--serif); font-size: 18pt; line-height: 1; }
   .back .logo .s { font-size: 7pt; color: var(--ink-2); letter-spacing: 0.06em; }
-  .back .mention { position: absolute; right: 17mm; bottom: 14mm; width: 42mm; text-align: right; font-size: 6.4pt; line-height: 1.4; color: var(--ink-3); z-index: 2; }
+  .back .mention { position: absolute; right: 17mm; bottom: 13mm; width: 42mm; text-align: right; font-size: 6.4pt; line-height: 1.4; color: var(--ink-3); z-index: 2; }
   .back .plate { position: absolute; left: 0; right: 0; bottom: 0; height: 36mm; background: linear-gradient(180deg, rgba(246,238,223,0) 0%, rgba(246,238,223,0.92) 55%, #F6EEDF 100%); z-index: 1; }
 </style>
 </head>
@@ -247,8 +260,8 @@
 <section class="page cover">
   <div class="sky"></div>
   <div class="veil"></div>
-  <img class="quartier" src="../images/quartier.png" alt="" />
-  <img class="pont" src="../images/pont.png" alt="" />
+  <img class="quartier" src="img/quartier.png" alt="" />
+  <img class="pont" src="img/pont.png" alt="" />
   <div class="ground"></div>
 
   <div class="top">
@@ -260,13 +273,13 @@
   <div class="headline">
     <div class="kick">Dossier spécial</div>
     <h1>Bien choisir son coworking <i>à Bordeaux</i></h1>
-    <p>Domicile, café, coworking ou bureau classique : les coûts réels comparés, une checklist pour vos visites et les questions à poser avant de signer.</p>
+    <p>Domicile, café, coworking ou bureau classique&nbsp;: les coûts réels comparés, une checklist pour vos visites et les questions à poser avant de signer.</p>
   </div>
 
   <div class="lines">
-    <div><div class="num">220 €</div><div class="txt">Le vrai calcul : ce que coûte vraiment un mois de travail</div></div>
+    <div><div class="num">220 €</div><div class="txt">Le vrai calcul&nbsp;: ce que coûte vraiment un mois de travail</div></div>
     <div><div class="num">10</div><div class="txt">points à vérifier pendant une visite</div></div>
-    <div><div class="num">1 jour</div><div class="txt">d'essai gratuit, raconté heure par heure</div></div>
+    <div><div class="num">1 jour</div><div class="txt">d’essai gratuit, raconté heure par heure</div></div>
   </div>
 
   <div class="bottom"><span>Freelances, indépendants et TPE</span><span>Offert</span></div>
@@ -278,23 +291,23 @@
   <div class="edito-grid">
     <div class="edito">
       <p class="kicker">Édito</p>
-      <h1 class="title">Un bureau, <i>c'est aussi des gens.</i></h1>
+      <h1 class="title">Un bureau, <i>c’est aussi des gens.</i></h1>
       <hr class="rule accent" />
-      <p class="dropcap">Quand on se lance à son compte, la question du lieu de travail arrive vite. Au début, la table de la cuisine fait l'affaire. Puis viennent les premiers rendez-vous clients, les visios dans le bruit d'un café, les journées où l'on ne parle à personne avant 18h. Et un jour, on se demande s'il ne faudrait pas un vrai bureau.</p>
-      <p>Ce guide est né des questions qu'on nous pose chaque semaine à l'accueil. Combien ça coûte vraiment ? Est-ce que ça vaut le coup quand on ne vient que deux jours par semaine ? Que faut-il regarder pendant une visite ? Et quand l'équipe grandit, faut-il signer un bail ?</p>
-      <p>Nous avons essayé d'y répondre franchement, chiffres à l'appui, y compris quand la réponse n'est pas « venez chez nous ». Pour certains, le domicile reste la meilleure solution. Pour d'autres, un poste partagé deux jours par semaine change tout.</p>
-      <p>Le plus simple reste de venir voir. La journée d'essai est gratuite, sans carte bancaire, et Camille vous attend à 9h.</p>
-      <div class="signature">L'équipe WORK<span class="amp">&amp;</span>CO<small>Bordeaux et Mérignac</small></div>
-      <div class="porte-vignette"><img src="../images/porte.png" alt="" /></div>
+      <p class="dropcap">Quand on se lance à son compte, la question du lieu de travail arrive vite. Au début, la table de la cuisine fait l’affaire. Puis viennent les premiers rendez-vous clients, les visios dans le bruit d’un café, les journées où l’on ne parle à personne avant 18h. Et un jour, on se demande s’il ne faudrait pas un vrai bureau.</p>
+      <p>Ce guide est né des questions qu’on nous pose chaque semaine à l’accueil. Combien ça coûte vraiment&nbsp;? Est-ce que ça vaut le coup quand on ne vient que deux jours par semaine&nbsp;? Que faut-il regarder pendant une visite&nbsp;? Et quand l’équipe grandit, faut-il signer un bail&nbsp;?</p>
+      <p>Nous avons essayé d’y répondre franchement, chiffres à l’appui, y compris quand la réponse n’est pas «&nbsp;venez chez nous&nbsp;». Pour certains, le domicile reste la meilleure solution. Pour d’autres, un poste partagé deux jours par semaine change tout.</p>
+      <p>Le plus simple reste de venir voir. La journée d’essai est gratuite, sans carte bancaire, et Camille vous attend à 9h.</p>
+      <div class="signature">L’équipe WORK<span class="amp">&amp;</span>CO<small>Bordeaux et Mérignac</small></div>
+      <div class="porte-vignette"><img src="img/porte.png" alt="" /></div>
     </div>
     <div class="sommaire">
       <div class="head">Sommaire</div>
-      <div class="toc-item"><div class="p">03</div><div><div class="r">Budget</div><div class="t">Le vrai calcul</div><div class="d">Domicile, café, coworking, bureau classique : le coût mensuel réel de chaque solution, et trois questions pour trancher.</div></div></div>
-      <div class="toc-item"><div class="p">04</div><div><div class="r">Enquête</div><div class="t">Freelance ou TPE : ce qui change vraiment</div><div class="d">Isolement, image pro, bail 3-6-9, croissance de l'équipe : les besoins ne sont pas les mêmes.</div></div></div>
+      <div class="toc-item"><div class="p">03</div><div><div class="r">Budget</div><div class="t">Le vrai calcul</div><div class="d">Domicile, café, coworking, bureau classique&nbsp;: le coût mensuel réel de chaque solution, et trois questions pour trancher.</div></div></div>
+      <div class="toc-item"><div class="p">04</div><div><div class="r">Enquête</div><div class="t">Freelance ou TPE&nbsp;: ce qui change vraiment</div><div class="d">Isolement, image pro, bail 3-6-9, croissance de l’équipe&nbsp;: les besoins ne sont pas les mêmes.</div></div></div>
       <div class="toc-item"><div class="p">05</div><div><div class="r">Visite</div><div class="t">La checklist en 10 points</div><div class="d">La fiche à emporter quand vous visitez un espace, à cocher sur place.</div></div></div>
-      <div class="toc-item"><div class="p">06</div><div><div class="r">Essai</div><div class="t">Une journée chez WORK&amp;CO</div><div class="d">De l'accueil à l'afterwork, le déroulé d'une journée d'essai.</div></div></div>
+      <div class="toc-item"><div class="p">06</div><div><div class="r">Essai</div><div class="t">Une journée chez WORK&amp;CO</div><div class="d">De l’accueil à l’afterwork, le déroulé d’une journée d’essai.</div></div></div>
       <div class="toc-item"><div class="p">07</div><div><div class="r">Espaces</div><div class="t">Bordeaux et Mérignac</div><div class="d">Deux adresses, deux ambiances, et toutes nos formules.</div></div></div>
-      <div class="toc-item"><div class="p">08</div><div><div class="r">Rendez-vous</div><div class="t">Votre journée d'essai</div><div class="d">Comment réserver, en deux minutes.</div></div></div>
+      <div class="toc-item"><div class="p">08</div><div><div class="r">Rendez-vous</div><div class="t">Votre journée d’essai</div><div class="d">Comment réserver, en deux minutes.</div></div></div>
     </div>
   </div>
   <div class="folio"><span>WORK&amp;CO · Le guide pour bien choisir son coworking</span><span class="n">2</span></div>
@@ -305,14 +318,14 @@
   <div class="running"><span class="brand">WORK<span class="amp">&amp;</span>CO</span><span class="rub">Budget</span><span>N° 01 · Décembre 2026</span></div>
   <p class="kicker">Budget</p>
   <h1 class="title">Le vrai calcul, <i>noir sur blanc.</i></h1>
-  <p class="lede">Travailler de chez soi paraît gratuit. Ça l'est rarement quand on compte tout ce qu'on ne voit pas sur la facture : le chauffage en journée, les cafés pris pour « avoir le droit » de s'asseoir, les rendez-vous clients qu'on ne sait pas où organiser.</p>
+  <p class="lede">Travailler de chez soi paraît gratuit. Ça l’est rarement quand on compte tout ce qu’on ne voit pas sur la facture&nbsp;: le chauffage en journée, les cafés pris pour «&nbsp;avoir le droit&nbsp;» de s’asseoir, les rendez-vous clients qu’on ne sait pas où organiser.</p>
 
   <table class="cost">
-    <thead><tr><th>Solution</th><th>Coût mensuel</th><th>Ce qui est compris</th><th>Ce qu'on oublie souvent</th></tr></thead>
+    <thead><tr><th>Solution</th><th>Coût mensuel</th><th>Ce qui est compris</th><th>Ce qu’on oublie souvent</th></tr></thead>
     <tbody>
-      <tr><td class="sol">Domicile</td><td class="num">0 à 60 €</td><td>Rien à payer en plus, sauf l'électricité et le chauffage en journée.</td><td>L'isolement, la frontière floue entre vie pro et perso, aucun lieu pour recevoir un client.</td></tr>
+      <tr><td class="sol">Domicile</td><td class="num">0 à 60 €</td><td>Rien à payer en plus, sauf l’électricité et le chauffage en journée.</td><td>L’isolement, la frontière floue entre vie pro et perso, aucun lieu pour recevoir un client.</td></tr>
       <tr><td class="sol">Café</td><td class="num">100 à 150 €</td><td>Une connexion, du passage, une ambiance.</td><td>Les consommations obligatoires, le bruit, les appels impossibles, pas de prise garantie.</td></tr>
-      <tr class="us"><td class="sol">Coworking<small>Poste partagé</small></td><td class="num">220 € <small>HT</small></td><td>Poste, fibre, café, casier, salles de réunion, accueil, événements.</td><td>Peu de surprises : le prix est fixe et sans engagement de durée.</td></tr>
+      <tr class="us"><td class="sol">Coworking<small>Poste partagé</small></td><td class="num">220 € <small>HT</small></td><td>Poste, fibre, café, casier, salles de réunion, accueil, événements.</td><td>Peu de surprises&nbsp;: le prix est fixe et sans engagement de durée.</td></tr>
       <tr><td class="sol">Bureau classique<small>Bail 3-6-9</small></td><td class="num">450 à 700 €</td><td>Un local à vous.</td><td>Dépôt de garantie, mobilier, internet, assurance, ménage, charges, et un engagement de 3 ans minimum.</td></tr>
     </tbody>
   </table>
@@ -321,15 +334,15 @@
   <div class="budget-bottom">
     <div>
       <h3>Trois questions pour décider</h3>
-      <div class="cols" style="column-count:2">
-        <div class="q"><div class="qn"><span>1.</span> Combien de jours par semaine travaillez-vous vraiment au bureau ?</div><p>Une ou deux journées : un pass de quelques jours suffit, à 90 € HT par mois. Tous les jours : un poste fixe revient moins cher à l'usage.</p></div>
-        <div class="q"><div class="qn"><span>2.</span> Recevez-vous des clients ?</div><p>Une salle de réunion et une adresse professionnelle changent l'image que vous donnez. Un client reçu dans une vraie salle ne négocie pas de la même façon.</p></div>
-        <div class="q"><div class="qn"><span>3.</span> Votre équipe va-t-elle grandir dans l'année ?</div><p>Si oui, évitez de vous engager sur une surface fixe pendant trois ans. En coworking, la surface suit l'équipe ; avec un bail commercial, c'est l'inverse.</p></div>
+      <div class="qlist">
+        <div class="q"><div class="qn"><span>1.</span> Combien de jours par semaine travaillez-vous vraiment au bureau&nbsp;?</div><p>Une ou deux journées&nbsp;: un pass de quelques jours suffit, à 90 € HT par mois. Tous les jours&nbsp;: un poste fixe revient moins cher à l’usage.</p></div>
+        <div class="q"><div class="qn"><span>2.</span> Recevez-vous des clients&nbsp;?</div><p>Une salle de réunion et une adresse professionnelle changent l’image que vous donnez. Un client reçu dans une vraie salle ne négocie pas de la même façon.</p></div>
+        <div class="q"><div class="qn"><span>3.</span> Votre équipe va-t-elle grandir dans l’année&nbsp;?</div><p>Si oui, évitez de vous engager sur une surface fixe pendant trois ans. En coworking, la surface suit l’équipe&nbsp;; avec un bail commercial, c’est l’inverse.</p></div>
       </div>
     </div>
     <div>
-      <blockquote class="pull">Le bureau le moins cher n'est pas celui qui affiche le plus petit loyer, c'est celui <i>qui ne vous engage pas</i> plus longtemps que nécessaire.</blockquote>
-      <div class="keyfig"><div class="big">3 ans</div><div class="lbl">La durée minimale d'engagement d'un bail commercial classique, contre un mois en coworking.</div></div>
+      <blockquote class="pull">Le bureau le moins cher n’est pas celui qui affiche le plus petit loyer, c’est celui <i>qui ne vous engage pas</i> plus longtemps que nécessaire.</blockquote>
+      <div class="keyfig"><div class="big">3 ans</div><div class="lbl">La durée minimale d’engagement d’un bail commercial classique, contre aucun engagement de durée en coworking.</div></div>
     </div>
   </div>
   <div class="folio"><span>Budget · Le vrai calcul</span><span class="n">3</span></div>
@@ -339,15 +352,15 @@
 <section class="page">
   <div class="running"><span class="brand">WORK<span class="amp">&amp;</span>CO</span><span class="rub">Enquête</span><span>N° 01 · Décembre 2026</span></div>
   <p class="kicker">Enquête</p>
-  <h1 class="title">Freelance ou TPE : <i>ce qui change vraiment.</i></h1>
-  <p class="lede">On range souvent tout le monde sous l'étiquette « coworkers ». Pourtant, un indépendant qui sort de chez lui et une agence de cinq personnes ne cherchent pas du tout la même chose.</p>
+  <h1 class="title">Freelance ou TPE&nbsp;: <i>ce qui change vraiment.</i></h1>
+  <p class="lede">On range souvent tout le monde sous l’étiquette «&nbsp;coworkers&nbsp;». Pourtant, un indépendant qui sort de chez lui et une agence de cinq personnes ne cherchent pas du tout la même chose.</p>
 
   <div class="vs">
     <div>
       <h2>Le <i>freelance</i></h2>
       <dl>
-        <dt>Besoins</dt><dd>Rompre l'isolement, retrouver un rythme, avoir un lieu professionnel où recevoir un client sans s'excuser du décor.</dd>
-        <dt>Freins</dt><dd>Le prix, surtout les premiers mois, et la peur de s'engager alors que l'activité fluctue.</dd>
+        <dt>Besoins</dt><dd>Rompre l’isolement, retrouver un rythme, avoir un lieu professionnel où recevoir un client sans s’excuser du décor.</dd>
+        <dt>Freins</dt><dd>Le prix, surtout les premiers mois, et la peur de s’engager alors que l’activité fluctue.</dd>
         <dt>Bonne formule</dt><dd>Pass 5 jours ou poste partagé, sans engagement.</dd>
       </dl>
     </div>
@@ -355,8 +368,8 @@
       <h2>La <i>TPE</i> de 2 à 10 salariés</h2>
       <dl>
         <dt>Besoins</dt><dd>Pas de bail 3-6-9, de la souplesse pour ajouter ou retirer des postes, un bureau qui ferme à clé pour travailler en équipe.</dd>
-        <dt>Freins</dt><dd>Le coût total une fois l'équipe au complet, et l'organisation : salles, horaires, accès pour chacun.</dd>
-        <dt>Bonne formule</dt><dd>Bureau privatif, avec salles de réunion à l'heure.</dd>
+        <dt>Freins</dt><dd>Le coût total une fois l’équipe au complet, et l’organisation&nbsp;: salles, horaires, accès pour chacun.</dd>
+        <dt>Bonne formule</dt><dd>Bureau privatif, avec salles de réunion à l’heure.</dd>
       </dl>
     </div>
   </div>
@@ -366,14 +379,14 @@
       <div class="who">Thomas, <i>32 ans</i></div>
       <div class="role">Développeur web freelance · Bordeaux Bastide</div>
       <div class="cols">
-        <p class="dropcap">Thomas s'est lancé à son compte il y a deux ans. Il code depuis son salon, à Bastide, et les premiers mois lui ont plu : pas de trajet, pas de réunion inutile. Puis les journées ont commencé à se ressembler. « Je pouvais passer trois jours sans parler à quelqu'un d'autre que mes clients en visio. »</p>
-        <p>Ce qu'il cherche aujourd'hui tient en peu de mots : une bonne connexion, un endroit calme pour ses appels, et des gens autour. Il ne veut pas d'un bail ni d'un loyer qui pèse les mois creux. Il veut pouvoir venir trois jours par semaine, et rester chez lui les deux autres.</p>
-        <p>Pour lui, le calcul est vite fait : le pass 5 jours à 90 € HT par mois couvre ses semaines chargées, et une salle de réunion à l'heure suffit quand un client passe à Bordeaux. Le jour où l'activité se stabilise, il passera au poste partagé, sans changer d'adresse.</p>
+        <p class="dropcap">Thomas s’est lancé à son compte il y a deux ans. Il code depuis son salon, à Bastide, et les premiers mois lui ont plu&nbsp;: pas de trajet, pas de réunion inutile. Puis les journées ont commencé à se ressembler. «&nbsp;Je pouvais passer trois jours sans parler à quelqu’un d’autre que mes clients en visio.&nbsp;»</p>
+        <p>Ce qu’il cherche aujourd’hui tient en peu de mots&nbsp;: une bonne connexion, un endroit calme pour ses appels, et des gens autour. Il ne veut pas d’un bail ni d’un loyer qui pèse les mois creux. Il veut pouvoir venir trois jours par semaine, et rester chez lui les deux autres.</p>
+        <p>Pour lui, le calcul est vite fait&nbsp;: le pass 5 jours à 90 € HT par mois couvre ses semaines chargées, et une salle de réunion à l’heure suffit quand un client passe à Bordeaux. Le jour où l’activité se stabilise, il passera au poste partagé, sans changer d’adresse.</p>
       </div>
     </div>
     <div class="sarah">
-      <blockquote class="pull">« On est passés de 3 à 5 personnes <i>sans changer de locaux.</i> »<cite>Sarah, gérante d'une agence de communication</cite></blockquote>
-      <p style="font-size:8.4pt;margin-top:4mm;color:var(--ink-2);text-align:justify">Son agence occupe un bureau privatif depuis l'an dernier. Quand deux nouvelles recrues sont arrivées, il a suffi d'ajouter deux postes. « Avec un bail classique, on aurait dû anticiper trois ans à l'avance. Ici, on ajuste au mois, et on réserve une salle quand on reçoit un client. »</p>
+      <blockquote class="pull">«&nbsp;On est passés de 3 à 5 personnes <i>sans changer de locaux.</i>&nbsp;»<cite>Sarah, gérante d’une agence de communication</cite></blockquote>
+      <p style="font-size:8.4pt;margin-top:4mm;color:var(--ink-2);text-align:justify">Son agence occupe un bureau privatif depuis l’an dernier. Quand deux nouvelles recrues sont arrivées, il a suffi d’ajouter deux postes. «&nbsp;Avec un bail classique, on aurait dû anticiper trois ans à l’avance. Ici, on ajuste au mois, et on réserve une salle quand on reçoit un client.&nbsp;»</p>
       <div class="keyfig" style="margin-top:4mm"><div class="big">0</div><div class="lbl">déménagement pour passer de 3 à 5 salariés.</div></div>
     </div>
   </div>
@@ -389,25 +402,28 @@
       <h1 class="title" style="margin-bottom:3mm">La checklist <i>de visite.</i></h1>
       <p class="lede" style="margin:0">Dix points à vérifier avant de choisir un espace. Imprimez cette page, emportez-la, cochez sur place.</p>
     </div>
-    <div class="tear"><b>Mode d'emploi.</b> Si plus de deux réponses vous déplaisent, continuez à chercher. Un bon espace répond à toutes ces questions sans hésiter.</div>
+    <div class="tear"><b>Mode d’emploi.</b> Si plus de deux réponses vous déplaisent, continuez à chercher. Un bon espace répond à toutes ces questions sans hésiter.</div>
   </div>
 
   <div class="checklist">
-    <div class="ck"><div class="n">01</div><div><div class="h">Le trajet</div><div class="d">Combien de temps depuis chez vous, aux heures de pointe ? Tram, vélo, parking ?</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">06</div><div><div class="h">Le contrat</div><div class="d">Durée d'engagement, préavis, frais de dossier. Demandez à lire le contrat avant de signer.</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">02</div><div><div class="h">La connexion</div><div class="d">Demandez à faire un test de débit sur place, à l'heure où l'espace est plein.</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">07</div><div><div class="h">La lumière et l'air</div><div class="d">Fenêtres, température, qualité des chaises. Vous y passerez huit heures par jour.</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">03</div><div><div class="h">Le bruit</div><div class="d">Y a-t-il des cabines pour téléphoner ou faire une visio ?</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">08</div><div><div class="h">La communauté</div><div class="d">Qui travaille ici ? Y a-t-il des événements entre membres ?</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">04</div><div><div class="h">Les horaires</div><div class="d">Pouvez-vous venir tôt le matin, tard le soir, le week-end ?</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">01</div><div><div class="h">Le trajet</div><div class="d">Combien de temps depuis chez vous, aux heures de pointe&nbsp;? Tram, vélo, parking&nbsp;?</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">06</div><div><div class="h">Le contrat</div><div class="d">Durée d’engagement, préavis, frais de dossier. Demandez à lire le contrat avant de signer.</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">02</div><div><div class="h">La connexion</div><div class="d">Demandez à faire un test de débit sur place, à l’heure où l’espace est plein.</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">07</div><div><div class="h">La lumière et l’air</div><div class="d">Fenêtres, température, qualité des chaises. Vous y passerez huit heures par jour.</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">03</div><div><div class="h">Le bruit</div><div class="d">Y a-t-il des cabines pour téléphoner ou faire une visio&nbsp;?</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">08</div><div><div class="h">La communauté</div><div class="d">Qui travaille ici&nbsp;? Y a-t-il des événements entre membres&nbsp;?</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">04</div><div><div class="h">Les horaires</div><div class="d">Pouvez-vous venir tôt le matin, tard le soir, le week-end&nbsp;?</div></div><div class="box"></div></div>
     <div class="ck"><div class="n">09</div><div><div class="h">Les services</div><div class="d">Café, cuisine, imprimante, casier, domiciliation de votre entreprise.</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">05</div><div><div class="h">Les salles de réunion</div><div class="d">Combien d'heures sont incluses, et comment les réserver ?</div></div><div class="box"></div></div>
-    <div class="ck"><div class="n">10</div><div><div class="h">L'évolution</div><div class="d">Pouvez-vous passer d'un poste à un bureau fermé si l'équipe grandit ?</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">05</div><div><div class="h">Les salles de réunion</div><div class="d">Combien d’heures sont incluses, et comment les réserver&nbsp;?</div></div><div class="box"></div></div>
+    <div class="ck"><div class="n">10</div><div><div class="h">L’évolution</div><div class="d">Pouvez-vous passer d’un poste à un bureau fermé si l’équipe grandit&nbsp;?</div></div><div class="box"></div></div>
   </div>
 
   <div class="verdict">
     <div class="big">8 sur 10 <i>?</i></div>
-    <p>Vous avez coché au moins huit cases : l'espace mérite une vraie journée de test. Une visite de vingt minutes ne dit pas tout, une journée de travail complète, si. C'est exactement ce que propose la page suivante.</p>
+    <p>Vous avez coché au moins huit cases&nbsp;: l’espace mérite une vraie journée de test. Une visite de vingt minutes ne dit pas tout, une journée de travail complète, si. C’est exactement ce que propose la page suivante.</p>
+  </div>
+  <div class="notes"><div class="lbl">Vos notes de visite</div>
+    <div class="ln"><div>Espace visité&nbsp;:</div><div>Date&nbsp;:</div><div>Prix annoncé&nbsp;:</div><div>Contact&nbsp;:</div><div></div><div></div></div>
   </div>
   <div class="folio"><span>Visite · La checklist en 10 points</span><span class="n">5</span></div>
 </section>
@@ -418,15 +434,15 @@
   <div class="photo-veil"></div>
   <div class="running"><span class="brand">WORK<span class="amp">&amp;</span>CO</span><span class="rub">Essai</span><span>N° 01 · Décembre 2026</span></div>
   <div class="body">
-    <p class="caption" style="margin:0 0 4mm"><b>Bordeaux, 17h40.</b> L'espace principal, ses murs en pierre blonde et ses grandes fenêtres cintrées, à l'heure où les lampes s'allument.</p>
+    <p class="caption" style="margin:0 0 4mm"><b>Bordeaux, 17h40.</b> L’espace principal, ses murs en pierre blonde et ses grandes fenêtres cintrées, à l’heure où les lampes s’allument.</p>
     <p class="kicker">Reportage</p>
     <h1 class="title">Une journée <i>chez WORK&amp;CO.</i></h1>
-    <p class="lede">Une visite de vingt minutes ne dit pas tout. Une vraie journée de travail, si. Voici comment se déroule la journée d'essai, gratuite et sans carte bancaire.</p>
+    <p class="lede">Une visite de vingt minutes ne dit pas tout. Une vraie journée de travail, si. Voici comment se déroule la journée d’essai, gratuite et sans carte bancaire.</p>
     <div class="timeline">
       <div class="tl"><div class="h">9h00</div><div class="t">Accueil</div><p>Camille vous accueille, vous offre un café et vous remet votre badge et le code Wi-Fi.</p></div>
-      <div class="tl"><div class="h">9h15</div><div class="t">Visite</div><p>Le tour des lieux : postes, cabines d'appel, salles de réunion, cuisine et terrasse.</p></div>
+      <div class="tl"><div class="h">9h15</div><div class="t">Visite</div><p>Le tour des lieux&nbsp;: postes partagés, bureaux privatifs, salles de réunion, cuisine et terrasse.</p></div>
       <div class="tl"><div class="h">9h45</div><div class="t">Au travail</div><p>Vous vous installez sur un poste partagé et travaillez comme un membre, à votre rythme.</p></div>
-      <div class="tl"><div class="h">12h30</div><div class="t">Déjeuner</div><p>À la grande table avec les membres. C'est souvent là que naissent les premières collaborations.</p></div>
+      <div class="tl"><div class="h">12h30</div><div class="t">Déjeuner</div><p>À la grande table avec les membres. C’est souvent là que naissent les premières collaborations.</p></div>
       <div class="tl"><div class="h">18h30</div><div class="t">Afterwork</div><p>Un verre pour finir la journée. Vous décidez ensuite, sans pression.</p></div>
     </div>
   </div>
@@ -438,12 +454,12 @@
   <div class="running"><span class="brand">WORK<span class="amp">&amp;</span>CO</span><span class="rub">Espaces</span><span>N° 01 · Décembre 2026</span></div>
   <p class="kicker">Nos espaces</p>
   <h1 class="title" style="margin-bottom:3mm">Deux adresses, <i>une même maison.</i></h1>
-  <p class="lede" style="margin-bottom:4mm">Le centre de Bordeaux pour ceux qui vivent en tram, Mérignac pour ceux qui viennent en voiture ou prennent souvent l'avion.</p>
+  <p class="lede" style="margin-bottom:4mm">Le centre de Bordeaux pour ceux qui vivent en tram, Mérignac pour ceux qui viennent en voiture ou prennent souvent l’avion.</p>
 
   <div class="spaces">
     <div class="space">
       <h2>Bordeaux</h2>
-      <div class="where">Centre-ville · Tram à 3 minutes</div>
+      <div class="where">Tram à 3 minutes · Terrasse</div>
       <div class="figs">
         <div><div class="v">60</div><div class="l">postes</div></div>
         <div><div class="v">4</div><div class="l">bureaux privatifs</div></div>
@@ -451,8 +467,8 @@
       </div>
       <ul>
         <li>Tram à 3 minutes à pied</li>
-        <li>Terrasse et cuisine partagée</li>
-        <li>Cabines pour les appels et les visios</li>
+        <li>Terrasse</li>
+        <li>Cuisine partagée</li>
       </ul>
     </div>
     <div class="space">
@@ -465,8 +481,8 @@
       </div>
       <ul>
         <li>Parking gratuit</li>
-        <li>À quelques minutes de la rocade et de l'aéroport</li>
-        <li>Espace événements jusqu'à 50 personnes</li>
+        <li>À quelques minutes de la rocade et de l’aéroport</li>
+        <li>Espace événements jusqu’à 50 personnes</li>
       </ul>
     </div>
   </div>
@@ -475,13 +491,16 @@
 
   <div class="tarifs-head"><h2>Les formules</h2><span>Tarifs hors taxes · sans engagement de durée</span></div>
   <div class="offers">
-    <div class="offer"><img src="../images/icone-poste.png" alt="" /><div><div class="name">Poste partagé</div><div class="price"><b>220 €</b> HT/mois</div></div></div>
-    <div class="offer"><img src="../images/icone-bureau.png" alt="" /><div><div class="name">Bureau privatif</div><div class="price">dès <b>780 €</b> HT/mois</div></div></div>
-    <div class="offer"><img src="../images/icone-reunion.png" alt="" /><div><div class="name">Salle de réunion</div><div class="price"><b>25 €</b> HT/heure</div></div></div>
+    <div class="offer"><img src="img/icone-poste.png" alt="" /><div><div class="name">Poste partagé</div><div class="price"><b>220 €</b> HT/mois</div></div></div>
+    <div class="offer"><img src="img/icone-bureau.png" alt="" /><div><div class="name">Bureau privatif</div><div class="price">dès <b>780 €</b> HT/mois</div></div></div>
+    <div class="offer"><img src="img/icone-reunion.png" alt="" /><div><div class="name">Salle de réunion</div><div class="price"><b>25 €</b> HT/heure</div></div></div>
   </div>
   <div class="extras">
     <div class="extra"><span class="name">Pass 5 jours</span><span class="p">90 € <small>HT/mois</small></span></div>
     <div class="extra"><span class="name">Événement</span><span class="p">sur devis</span></div>
+  </div>
+  <div class="included"><div class="lbl">Compris avec <i>votre poste</i></div>
+    <ul><li>Fibre et Wi-Fi</li><li>Café</li><li>Casier personnel</li><li>Accueil en journée</li><li>Événements membres</li><li>Sans engagement</li></ul>
   </div>
   <div class="folio"><span>Espaces · Bordeaux et Mérignac</span><span class="n">7</span></div>
 </section>
@@ -489,22 +508,22 @@
 <!-- ============ 8. DOS ============ -->
 <section class="page back">
   <div class="glow"></div>
-  <img class="door" src="../images/porte.png" alt="" />
-  <div class="plate"></div>
+  <img class="door" src="img/porte.png" alt="" />
+  <div class="ground"></div>
   <div class="txt">
-    <p class="kicker">Journée d'essai gratuite</p>
+    <p class="kicker">Journée d’essai gratuite</p>
     <h1>La porte est <i>ouverte.</i></h1>
-    <p class="sub">Venez travailler une journée entière chez WORK&amp;CO, à Bordeaux ou à Mérignac. C'est gratuit, sans carte bancaire et sans engagement.</p>
+    <p class="sub">Venez travailler une journée entière chez WORK&amp;CO, à Bordeaux ou à Mérignac. C’est gratuit, sans carte bancaire et sans engagement.</p>
     <div class="steps">
-      <div><b>1. Choisissez</b>l'espace et la date qui vous conviennent.</div>
-      <div><b>2. Recevez</b>l'accès et le code Wi-Fi par e-mail.</div>
+      <div><b>1. Choisissez</b>l’espace et la date qui vous conviennent.</div>
+      <div><b>2. Recevez</b>l’accès et le code Wi-Fi par e-mail.</div>
       <div><b>3. Venez</b>à 9h, Camille vous attend.</div>
     </div>
-    <div class="cta">Réservez sur notre site, rubrique <span>Journée d'essai gratuite</span></div>
+    <div class="cta">Réservez sur notre site, rubrique <span>Journée d’essai gratuite</span></div>
     <div class="free">Sans carte bancaire · Sans engagement</div>
   </div>
-  <div class="logo"><img src="../images/favicon.png" alt="WORK&amp;CO" /><div><div class="w">WORK<span class="amp">&amp;</span>CO</div><div class="s">Coworking · Bordeaux et Mérignac</div></div></div>
-  <div class="mention">Maquette réalisée pour l'étude de cas WORK&amp;CO, BBA3</div>
+  <div class="logo"><img src="img/favicon.png" alt="WORK&amp;CO" /><div><div class="w">WORK<span class="amp">&amp;</span>CO</div><div class="s">Coworking · Bordeaux et Mérignac</div></div></div>
+  <div class="mention">Maquette réalisée pour l’étude de cas WORK&amp;CO, BBA3</div>
 </section>
 
 </body>
