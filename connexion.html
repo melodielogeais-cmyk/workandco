@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion WORK&amp;CO</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap" />
+  <style>
+    :root {
+      --night: #0D1626; --paper: #F5ECDF; --ink: #111821; --lamp: #F2B866; --wine: #8C2F4B;
+      --mist: rgba(245, 236, 223, 0.74);
+      --display: "Instrument Serif", Georgia, serif; --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: var(--body); color: var(--paper); background: var(--night);
+      display: grid; place-items: center; padding: 24px; position: relative; overflow: hidden;
+    }
+    .bg { position: fixed; inset: -4%; background: url("images/interieur.png") center / cover; filter: blur(10px) brightness(0.55); transform: scale(1.05); z-index: -2; }
+    .veil { position: fixed; inset: 0; background: linear-gradient(180deg, rgba(13, 22, 38, 0.65), rgba(13, 22, 38, 0.35) 50%, rgba(13, 22, 38, 0.8)); z-index: -1; }
+    .back { position: fixed; top: 24px; left: 28px; font-family: var(--display); font-size: 30px; text-decoration: none; color: var(--paper); }
+    .back i { color: var(--lamp); }
+    .card {
+      width: min(440px, 100%); padding: 40px 36px; border-radius: 28px;
+      background: rgba(13, 22, 38, 0.45); border: 1px solid rgba(245, 236, 223, 0.2);
+      backdrop-filter: blur(22px) saturate(1.15); -webkit-backdrop-filter: blur(22px) saturate(1.15);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); display: grid; gap: 18px;
+    }
+    .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lamp); margin: 0; }
+    h1 { font-family: var(--display); font-weight: 400; font-size: 3rem; line-height: 0.95; margin: 4px 0 0; }
+    h1 i { color: var(--lamp); }
+    .sub { color: var(--mist); margin: 0; }
+    label { font-size: 0.86rem; font-weight: 700; display: grid; gap: 6px; }
+    input {
+      width: 100%; padding: 13px 16px; border: 1px solid rgba(245, 236, 223, 0.28); border-radius: 14px;
+      background: rgba(13, 22, 38, 0.45); color: var(--paper); font: inherit;
+    }
+    input:focus { border-color: var(--lamp); outline: none; box-shadow: 0 0 0 3px rgba(242, 184, 102, 0.3); }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--mist); }
+    .row a { color: var(--paper); }
+    .btn { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 999px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .btn-main { background: var(--wine); color: #FFF6EC; border: 1px solid rgba(255, 246, 236, 0.35); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35); }
+    .btn-alt { background: var(--paper); color: var(--ink); border: 0; }
+    .or { display: flex; align-items: center; gap: 12px; color: var(--mist); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
+    .or::before, .or::after { content: ""; flex: 1; height: 1px; background: rgba(245, 236, 223, 0.2); }
+    .msg { margin: 0; font-size: 0.86rem; color: #FFB4A8; font-weight: 700; }
+    .fine { margin: 0; font-size: 0.78rem; color: var(--mist); text-align: center; }
+    :focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <a class="back" href="index.html" aria-label="Retour au site">Work<i>&amp;</i>Co</a>
+
+  <main class="card">
+    <div>
+      <p class="eyebrow">Espace équipe</p>
+      <h1>Bon retour <i>parmi nous.</i></h1>
+    </div>
+    <p class="sub">Connectez-vous pour suivre les leads, le tunnel commercial et la stratégie digitale.</p>
+
+    <form id="login" novalidate style="display:grid;gap:16px">
+      <label>E-mail professionnel<input id="email" type="email" autocomplete="username" placeholder="prenom@workandco.fr" /></label>
+      <label>Mot de passe<input id="password" type="password" autocomplete="current-password" placeholder="••••••••" /></label>
+      <div class="row"><span>Accès réservé à l'équipe</span><a href="#" id="forgot">Mot de passe oublié ?</a></div>
+      <p class="msg" id="msg" hidden></p>
+      <button class="btn btn-main" type="submit">Se connecter</button>
+    </form>
+
+    <div class="or">ou</div>
+    <a class="btn btn-alt" href="dashboard.html">Accès direct au tableau de bord</a>
+    <p class="fine">Maquette pour l'étude de cas : aucun compte n'est vérifié.</p>
+  </main>
+
+  <script>
+    const msg = document.getElementById("msg");
+    document.getElementById("login").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("password").value;
+      if (!/.+@.+\..+/.test(email) || !pass) {
+        msg.textContent = "Entrez votre e-mail professionnel et votre mot de passe.";
+        msg.hidden = false;
+        return;
+      }
+      window.location.href = "dashboard.html";
+    });
+    document.getElementById("forgot").addEventListener("click", (e) => {
+      e.preventDefault();
+      msg.textContent = "Sur la maquette, utilisez l'accès direct au tableau de bord.";
+      msg.hidden = false;
+    });
+  </script>
+</body>
+</html>
