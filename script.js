@@ -2,6 +2,9 @@
   const section = document.querySelector(".cinema-scroll");
   const root = document.documentElement;
   const header = document.getElementById("top-bar");
+  const panelLieu = document.querySelector(".panel-lieu");
+  const panelCommu = document.querySelector(".panel-communaute");
+  const heroSub = document.querySelector(".hero-sub");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sightsTrack = document.querySelector(".sights-track");
   const sightsControls = document.querySelector(".sights-controls");
@@ -101,6 +104,9 @@
     setVar("--p2-opacity", (lieu.active * (1 - lieu.exit)).toFixed(3));
     setVar("--p2-y", `${-lieu.exit * 86 + (1 - lieu.enter) * 58}px`);
     setVar("--p3-opacity", (commu.active * (1 - commu.exit)).toFixed(3));
+    panelLieu.classList.toggle("live", lieu.active * (1 - lieu.exit) > 0.5);
+    panelCommu.classList.toggle("live", commu.active * (1 - commu.exit) > 0.5);
+    heroSub.classList.toggle("live", introExit < 0.5);
     setVar("--p3-y", `${-commu.exit * 86 + (1 - commu.enter) * 58}px`);
 
     setVar("--sights-x", `${(1 - sightsEnter) * 420}vw`);

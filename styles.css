@@ -300,3 +300,7 @@ details p { color: var(--mist); margin-top: 10px; max-width: 68ch; }
 }
 
 [hidden] { display: none !important; }
+
+/* Seuls les blocs visibles reçoivent les clics : un panneau transparent ne doit pas bloquer les boutons en dessous */
+.story-panel, .hero-sub { pointer-events: none; }
+.story-panel.live, .hero-sub.live { pointer-events: auto; }
