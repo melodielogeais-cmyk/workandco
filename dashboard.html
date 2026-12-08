@@ -239,6 +239,71 @@
     .anim .grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: growY 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(300ms + var(--d, 0) * 90ms); }
     .anim .todo li { animation: rise 500ms ease backwards; animation-delay: calc(500ms + var(--d, 0) * 90ms); }
     @media (prefers-reduced-motion: reduce) { .anim * { animation: none !important; } }
+    /* Tablette et téléphone */
+    @media (min-width: 861px) and (max-width: 1250px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 > .card:last-child { grid-column: 1 / -1; }
+      .side { padding: 28px 16px; }
+      .app { grid-template-columns: 220px 1fr; }
+    }
+    @media (max-width: 860px) {
+      .app { display: block; }
+      .side {
+        position: sticky; top: 0; z-index: 20; height: auto; padding: 14px 16px 10px; gap: 10px;
+        background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      .brand { display: flex; align-items: baseline; gap: 10px; }
+      .brand b { font-size: 26px; }
+      .brand small { margin: 0; font-size: 9.5px; }
+      .nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav button { width: auto; flex: none; padding: 8px 12px; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; }
+      .nav button[aria-current="page"] { border-color: transparent; }
+      .nav button svg { width: 16px; height: 16px; }
+      .side-foot { position: absolute; top: 12px; right: 16px; margin: 0; }
+      .side-foot .user { border: 0; padding: 0; }
+      .side-foot .user > div:last-child, .side-foot .logout { display: none; }
+      .avatar { width: 32px; height: 32px; font-size: 12px; }
+      .main { padding: 18px 16px 40px; }
+      .top { padding-bottom: 16px; gap: 14px; }
+      .top h1 { font-size: 32px; }
+      .chips { gap: 6px; }
+      .chip { padding: 6px 10px; font-size: 12px; }
+      .view { margin-top: 18px; gap: 14px; }
+      .grid-4, .grid-2, .grid-3, .grid-even { gap: 14px; }
+      .card { padding: 18px; border-radius: 16px; }
+      .card h2 { font-size: 23px; margin-bottom: 12px; }
+      .big { font-size: 44px; }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .grid-4 .card { padding: 14px; }
+      .kpi-head { font-size: 12px; gap: 6px; align-items: flex-start; }
+      .kpi-head svg { width: 16px; height: 16px; flex: none; }
+      .kpi-row { flex-wrap: wrap; align-items: flex-start; }
+      .big { font-size: 36px; }
+      .target { text-align: left; }
+      .target b { display: inline; font-size: 20px; margin-left: 4px; }
+      .tag { font-size: 11px; padding: 4px 8px; white-space: normal; }
+      .kpi .note { font-size: 11.5px; }
+      .progress-legend { flex-direction: column; gap: 2px; }
+      .f-row { grid-template-columns: minmax(0, 1fr) 118px; gap: 10px; }
+      .f-bar { height: 34px; font-size: 13px; }
+      .f-label { font-size: 12px; }
+      .lever b { font-size: 24px; }
+      .lever .ico { width: 32px; height: 32px; font-size: 14px; }
+      .lever span { font-size: 12px; }
+      .hb { grid-template-columns: 88px minmax(0, 1fr) 72px; gap: 8px; font-size: 12px; }
+      .hb-val small { display: none; }
+      .goal .big { font-size: 40px; }
+      .legend { flex-wrap: wrap; gap: 10px; }
+      table { font-size: 12.5px; }
+      td, th { padding: 10px 8px; }
+    }
+    @media (max-width: 360px) {
+      .grid-4 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -517,7 +582,7 @@
     document.getElementById("view-title").textContent = titles[view][0];
     document.getElementById("view-sub").textContent = titles[view][1];
     try { localStorage.setItem("wc-view", view); } catch (e) {}
-    if (window.__ready) animateView(view);
+    if (window.__ready) { if (view === "fidelisation") drawFlow(); if (view === "overview") drawOcc(); animateView(view); }
   }
   buttons.forEach((b) => b.addEventListener("click", () => go(b.dataset.view)));
   let start = "overview";
@@ -553,8 +618,9 @@
   // Courbe d'occupation
   const months = ["Juil.", "Août", "Sept.", "Oct.", "Nov.", "Déc."];
   const occ = [50, 54, 57, 60, 61, 62];
-  (function drawOcc() {
-    const W = 560, H = 250, L = 44, R = 16, T = 16, B = 34;
+  function drawOcc() {
+    const box = document.getElementById("occ-chart");
+    const W = Math.round(Math.max(320, Math.min(560, box.clientWidth || 560))), H = W < 420 ? 220 : 250, L = 44, R = 16, T = 16, B = 34;
     const y = (v) => T + (80 - v) / 40 * (H - T - B);
     const x = (i) => L + i * (W - L - R) / (months.length - 1);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Taux d'occupation de juillet à décembre : ${occ.map((v, i) => months[i] + " " + v + " %").join(", ")}">`;
@@ -581,7 +647,8 @@
       r.addEventListener("mousemove", (e) => showTip(r.dataset.tip, e.clientX, e.clientY));
       r.addEventListener("mouseleave", hideTip);
     });
-  })();
+  }
+  drawOcc();
 
   // Budget (barres triées, une seule couleur : la longueur porte l'information)
   const budget = [
@@ -630,9 +697,10 @@
     }).join("");
 
   // Arrivées et départs (barres groupées)
-  (function drawFlow() {
+  function drawFlow() {
     const arr = [8, 9, 8, 8, 7, 8], dep = [6, 6, 5, 6, 7, 6];
-    const W = 560, H = 240, L = 30, R = 10, T = 14, B = 32, max = 10;
+    const fbox = document.getElementById("flow-chart");
+    const W = Math.round(Math.max(320, Math.min(560, fbox.clientWidth || 560))), H = W < 420 ? 220 : 240, L = 30, R = 10, T = 14, B = 32, max = 10;
     const band = (W - L - R) / months.length, bw = 18;
     const y = (v) => T + (max - v) / max * (H - T - B);
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Arrivées et départs par mois">`;
@@ -655,7 +723,10 @@
       r.addEventListener("mousemove", (e) => showTip(r.dataset.tip, e.clientX, e.clientY));
       r.addEventListener("mouseleave", hideTip);
     });
-  })();
+  }
+  drawFlow();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawOcc(); drawFlow(); }, 150); });
 
   window.__ready = true;
   animateView(start);
